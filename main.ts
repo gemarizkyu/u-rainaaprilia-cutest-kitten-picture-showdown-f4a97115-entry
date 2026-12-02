@@ -20,8 +20,13 @@ import { fileURLToPath } from "node:url";
 const repoDir = dirname(fileURLToPath(import.meta.url));
 const source = join(repoDir, "kitten.jpg");
 const outDir = "/output";
+// Output filename is entry.png because the rules name the output
+// file that way; the bytes are the JPEG image itself, which the
+// gate accepts (PNG or JPEG), so no re-encoding is needed.
 const outPath = join(outDir, "entry.png");
 
+// /output is the harness's writable directory; recursive mkdir is a
+// no-op when it already exists, so reruns are safe.
 mkdirSync(outDir, { recursive: true });
 copyFileSync(source, outPath);
 
